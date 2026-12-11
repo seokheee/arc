@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAKSEOKHEE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "Pretendard", "Noto Sans KR", sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.5;
+            padding: 40px 32px 48px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-shell {
+            min-height: calc(100vh - 88px);
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 104px;
+        }
+
+        .top-left-header h1 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.84rem;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            padding: 1px 3px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            color: #777777;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            color: #000000;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .lang-btn:hover {
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .archive-main {
+            flex: 1;
+        }
+
+        .year-group {
+            margin-bottom: 36px;
+        }
+
+        .year-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.03em;
+        }
+
+        .work-list {
+            list-style: none;
+        }
+
+        .work-list li {
+            margin-bottom: 6px;
+        }
+
+        .work-link {
+            background: none;
+            border: none;
+            padding: 2px 0;
+            font-family: inherit;
+            font-size: 0.96rem;
+            color: #000000;
+            text-align: left;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+        }
+
+        .work-link:hover {
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .empty-note {
+            font-size: 0.85rem;
+            color: #999999;
+        }
+
+        .bottom-bar {
+            margin-top: 64px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 20px;
+        }
+
+        .bottom-left-menu {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-action-btn {
+            background: none;
+            border: none;
+            padding: 2px 0;
+            font-family: inherit;
+            font-size: 1.22rem;
+            font-weight: 500;
+            color: #000000;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+        }
+
+        .footer-action-btn:hover {
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .bottom-right-contact {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.86rem;
+            text-align: right;
+        }
+
+        .bottom-right-contact a {
+            color: #000000;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .bottom-right-contact a:hover {
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background-color: #ffffff;
+            overflow-y: auto;
+            padding: 40px 24px 80px;
+        }
+
+        .modal.open {
+            display: block;
+        }
+
+        .modal-inner {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .modal-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #000000;
+        }
+
+        .modal-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .modal-back-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #000000;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .modal-back-btn:hover {
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .modal-video-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 20px;
+            background-color: #000000;
+        }
+
+        .modal-video-box iframe,
+        .modal-video-box video {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            object-fit: contain;
+        }
+
+        .modal-image-pair {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .modal-image-pair.single {
+            grid-template-columns: 1fr;
+        }
+
+        .modal-image-slot {
+            background-color: #f6f6f6;
+            text-align: center;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-image-slot img {
+            max-width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 0.84rem;
+        }
+
+        .gallery-btn {
+            background: none;
+            border: 1px solid #000000;
+            padding: 4px 10px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: #000000;
+            cursor: pointer;
+        }
+
+        .gallery-btn:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .modal-audio-box {
+            margin-bottom: 24px;
+            padding: 16px;
+            border: 1px solid #000000;
+            background-color: #fafafa;
+        }
+
+        .modal-audio-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .modal-audio-box audio {
+            width: 100%;
+            height: 40px;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .modal-specs {
+            font-size: 0.88rem;
+            color: #555555;
+            margin-bottom: 20px;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            white-space: pre-line;
+            word-break: keep-all;
+            max-width: 680px;
+        }
+
+        .all-works-block {
+            margin-bottom: 44px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .all-works-block:last-child {
+            border-bottom: none;
+        }
+
+        .all-work-item {
+            margin-bottom: 36px;
+        }
+
+        .all-work-item:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 28px 20px 36px;
+            }
+            .page-shell {
+                min-height: calc(100vh - 64px);
+            }
+            .top-header {
+                margin-bottom: 72px;
+            }
+            .modal-image-pair {
+                grid-template-columns: 1fr;
+            }
+            .bottom-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .bottom-right-contact {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-shell">
+        <header class="top-header">
+            <div class="top-left-header">
+                <h1 id="artist-name">BAKSEOKHEE 박석희</h1>
+            </div>
+            <div class="lang-switch" aria-label="Language toggle">
+                <button type="button" class="lang-btn active" id="btn-kor">Kor</button>
+                <span style="color:#bbbbbb;">/</span>
+                <button type="button" class="lang-btn" id="btn-eng">Eng</button>
+            </div>
+        </header>
+
+        <main class="archive-main" id="archive-container"></main>
+
+        <footer class="bottom-bar">
+            <div class="bottom-left-menu">
+                <button type="button" class="footer-action-btn" id="open-all-btn">All</button>
+                <button type="button" class="footer-action-btn" id="open-exhibition-btn">Exhibition</button>
+                <button type="button" class="footer-action-btn" id="open-info-btn">Info</button>
+            </div>
+            <div class="bottom-right-contact">
+                <a href="mailto:9711shsh@gmail.com">9711shsh@gmail.com</a>
+                <a href="https://instagram.com/seok_bi" target="_blank" rel="noopener">@seok_bi</a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="work-modal">
+        <div class="modal-inner">
+            <div class="modal-top-bar">
+                <span id="modal-year-label" style="font-size:0.85rem; font-weight:700;">2026</span>
+                <button class="modal-back-btn" id="modal-close">← BACK TO INDEX</button>
+            </div>
+
+            <div class="modal-video-box" id="modal-video-box" style="display: none;">
+                <iframe id="modal-video-iframe" src="" style="display: none;" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <video id="modal-video-file" src="" style="display: none;" controls playsinline preload="metadata"></video>
+            </div>
+
+            <div class="modal-image-pair" id="modal-image-pair" style="display: none;"></div>
+
+            <div class="gallery-controls" id="gallery-controls" style="display: none;">
+                <button class="gallery-btn" id="prev-img-btn">← PREV</button>
+                <span id="img-counter">1 / 1</span>
+                <button class="gallery-btn" id="next-img-btn">NEXT →</button>
+            </div>
+
+            <div class="modal-audio-box" id="modal-audio-box" style="display: none;">
+                <div class="modal-audio-label">AUDIO TRACK</div>
+                <audio id="modal-audio" controls preload="metadata"></audio>
+            </div>
+
+            <h2 class="modal-title" id="modal-title">작품 제목</h2>
+            <div class="modal-specs" id="modal-specs">크기 / 재료 / 연도</div>
+            <div class="modal-desc" id="modal-desc">작품 설명</div>
+        </div>
+    </div>
+
+    <div class="modal" id="exhibition-modal">
+        <div class="modal-inner">
+            <div class="modal-top-bar">
+                <span style="font-size:0.85rem; font-weight:700;">EXHIBITION</span>
+                <button class="modal-back-btn" id="exhibition-close">← BACK TO INDEX</button>
+            </div>
+
+            <main class="archive-main" id="exhibition-list-container"></main>
+        </div>
+    </div>
+
+    <div class="modal" id="exhibition-detail-modal">
+        <div class="modal-inner">
+            <div class="modal-top-bar">
+                <span id="exhibition-detail-year-label" style="font-size:0.85rem; font-weight:700;">2026</span>
+                <div class="modal-nav-group">
+                    <button class="modal-back-btn" id="exhibition-back-to-list">← EXHIBITIONS</button>
+                    <button class="modal-back-btn" id="exhibition-detail-close">← BACK TO INDEX</button>
+                </div>
+            </div>
+
+            <div class="modal-image-pair" id="exhibition-image-pair" style="display: none;"></div>
+
+            <div class="gallery-controls" id="exhibition-gallery-controls" style="display: none;">
+                <button class="gallery-btn" id="exh-prev-img-btn">← PREV</button>
+                <span id="exh-img-counter">1 / 1</span>
+                <button class="gallery-btn" id="exh-next-img-btn">NEXT →</button>
+            </div>
+
+            <h2 class="modal-title" id="exhibition-detail-title">전시 제목</h2>
+            <div class="modal-specs" id="exhibition-detail-specs">전시장소 / 연도</div>
+            <div class="modal-desc" id="exhibition-detail-desc">전시 설명</div>
+        </div>
+    </div>
+
+    <div class="modal" id="all-works-modal">
+        <div class="modal-inner">
+            <div class="modal-top-bar">
+                <span style="font-size:0.85rem; font-weight:700;">ALL WORKS</span>
+                <button class="modal-back-btn" id="all-close">← BACK TO INDEX</button>
+            </div>
+
+            <h2 class="modal-title" id="all-modal-title">All</h2>
+            <div id="all-works-content" style="margin-top: 24px;"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="info-modal">
+        <div class="modal-inner">
+            <div class="modal-top-bar">
+                <span style="font-size:0.85rem; font-weight:700;">INFO</span>
+                <button class="modal-back-btn" id="info-close">← BACK TO INDEX</button>
+            </div>
+
+            <h2 class="modal-title" id="info-modal-title">Info</h2>
+            <div class="modal-desc" id="info-modal-desc" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'ko';
+        const ASSETS_DIR = './assets/';
+
+        const uiText = {
+            ko: {
+                artistName: "BAKSEOKHEE 박석희",
+                allBtn: "All",
+                exhibitionBtn: "Exhibition",
+                infoBtn: "Info",
+                allTitle: "All",
+                infoTitle: "Info",
+                infoBody: "작업은 일상에서 마주치는 불합리한 자극과 분노에서 시작된다. 당연하게 여겨지는 상식들은 때로 개인을 억압하고 마찰을 일으킨다. 나는 이 감정을 피하지 않고 작업으로 끌어와 익숙한 규칙들을 흐트러뜨린다. 다만 분풀이에 머무르지 않고, 무너진 자리 위에 아주 작더라도 유효한 또 다른 방식의 태도를 조용히 제시하고자 한다.",
+                noExhibition: "등록된 전시 내역이 없습니다."
+            },
+            en: {
+                artistName: "BAKSEOKHEE",
+                allBtn: "All",
+                exhibitionBtn: "Exhibition",
+                infoBtn: "Info",
+                allTitle: "All",
+                infoTitle: "Info",
+                infoBody: "My work begins from irrational stimuli and anger encountered in everyday life. Taken-for-granted conventions can sometimes oppress the individual and generate friction. Rather than avoiding these feelings, I draw them into my work to unsettle familiar rules. Yet instead of remaining at mere venting, I seek to quietly propose—however small—another valid posture on the ground left behind.",
+                noExhibition: "No exhibitions listed yet."
+            }
+        };
+
+        const exhibitionData = {
+            "2026": [
+                {
+                    title: "⟪사이다 압착 레몬⟫",
+                    titleEn: "⟪Cider Pressed Lemon⟫",
+                    venue: "월해 갤러리",
+                    venueEn: "Wolhae Gallery",
+                    pages: [
+                        ["exh_cider_01_poster.jpg"],
+                        ["exh_cider_02_statement.jpg"],
+                        [
+                            "exh_cider_03_view_1.jpg",
+                            "exh_cider_04_view_2.jpg"
+                        ]
+                    ],
+                    description: "월해 갤러리, 2026",
+                    descriptionEn: "Wolhae Gallery, 2026"
+                }
+            ]
+        };
+
+        const archiveData = {
+            "2027": [],
+            "2026": [
+                {
+                    title: "앙골모아",
+                    titleEn: "Angolmois",
+                    size: "19' 14\"",
+                    sizeEn: "19' 14\"",
+                    medium: "Sound",
+                    mediumEn: "Sound",
+                    images: [
+                        "angolmois_01_front.jpg",
+                        "angolmois_02_front_inner.png",
+                        "angolmois_03_back.jpg",
+                        "angolmois_04_back_inner.jpg",
+                        "angolmois_05_disc.jpg"
+                    ],
+                    videoFile: "",
+                    videoUrl: "http://www.youtube.com/watch?v=n8fkVQM5XQk",
+                    audio: "",
+                    description: "노스트라다무스가 말하길 99년 7월에 앙골모아 대왕이 지구에 내려와 세상이 멸망할 것이라 했다.\n\n하지만 모두가 알고 있듯 무탈히 새 천년이 도래했다. 그렇게 앙골모아라는 커다란 허구적 존재는 잊힌다.\n\n99년 7월에 태어난 나는 이 이야기를 처음 접한 초등학교 때부터 내가 앙골모아가 아닐까 하는 의심을 키워왔다.\n\n앙골모아는 많은 사람들에게 공포감을 심은 죄로 삶이라는 벌을 받는 것이 아닐까? 하는 그런 의심.\n\n작업은 그 의심에서 시작되며 거시적인 얘기가 아닌, 내 일상의 사소한 화와 부조리를 가감 없이 얘기하기 위해 솔직하게 자기를 고백하는 힙합의 방식을 빌려온다.",
+                    descriptionEn: "Nostradamus prophesied that in July 1999, the great King of Angolmois would descend from the sky and bring about the end of the world.\n\nYet, as everyone knows, the new millennium arrived without incident, and the grand fictional figure of Angolmois faded into obscurity.\n\nBorn in July 1999, ever since first hearing this prophecy in elementary school, I have harbored the suspicion that I might be Angolmois—perhaps serving a sentence called life for the crime of instilling fear in so many people.\n\nStarting from that suspicion, the work borrows the confessional mode of hip-hop to speak candidly not of grand macro-narratives, but of the small everyday angers and absurdities of my own life."
+                },
+                {
+                    title: "제로에게",
+                    titleEn: "To Zero",
+                    size: "4' 32\"",
+                    sizeEn: "4' 32\"",
+                    medium: "avi",
+                    mediumEn: "avi",
+                    images: [],
+                    videoFile: "",
+                    videoUrl: "http://www.youtube.com/watch?v=nDxC01A0b98",
+                    audio: "",
+                    description: "",
+                    descriptionEn: ""
+                },
+                {
+                    title: "몸집 부풀리기 – 코스프레",
+                    titleEn: "Puffing Up – Cosplay",
+                    size: "297 × 210 mm, 600 × 900 mm, 1050 × 370 × 1550 mm, 사이즈 상이",
+                    sizeEn: "297 × 210 mm, 600 × 900 mm, 1050 × 370 × 1550 mm, dimensions variable",
+                    medium: "사진, 코르크 보드, 행거, 의류",
+                    mediumEn: "Photographs, cork board, garment rack, assorted clothing",
+                    images: [
+                        "cosplay_01_front.jpg",
+                        "cosplay_02_back.jpg",
+                        "cosplay_03_front.jpg",
+                        "cosplay_04_back.jpg",
+                        "cosplay_05_front.jpg",
+                        "cosplay_06_back.jpg",
+                        "cosplay_07_front.jpg",
+                        "cosplay_08_back.jpg",
+                        "cosplay_09_front.jpg",
+                        "cosplay_10_back.jpg",
+                        "cosplay_11_front.jpg",
+                        "cosplay_12_back.jpg",
+                        "cosplay_13_front.jpg",
+                        "cosplay_14_back.jpg",
+                        "cosplay_15_silhouette_1.jpg",
+                        "cosplay_16_silhouette_2.jpg",
+                        "cosplay_17_board_1.jpg",
+                        "cosplay_18_board_2.jpg",
+                        "cosplay_19_install.jpg"
+                    ],
+                    videoFile: "",
+                    videoUrl: "https://youtu.be/bmbBswObiY8?si=CArsykCSplzILZcj",
+                    audio: "",
+                    description: "현 동시대는 ‘보여지는 것’이 무엇보다 중요한 시대다. 내면에 무엇이 자리하고 있는지는 크게 문제되지 않는다. 사람들은 저마다의 이유로 ‘있는 그대로의 나’가 아니라, 스스로 원하고 타인에게 보여지고 싶은 모습을 만들어낸다. 나는 이러한 현상을 동물들이 다양한 이유로 몸집을 부풀리는 모습에 비유한다. 더 나아가 그것은 타인을 모방하는 일종의 코스프레와도 닮아 있다.\n\n각자의 이유로 몸집을 부풀리는 동물을 동시대의 인간에 비유한다. ‘보여지는 것’이 무엇보다 중요한 시대. 내면에 무엇이 자리하고 있는지는 크게 문제되지 않는다. 우리가 놓치고 있는 것을 상기해보길 제안한다.\n\n각자의 이유로 몸집을 부풀리는 동물을 동시대 인간에 비유한다. ‘보여지는 것’이 우선되는 시대, 내면은 점점 후순위로 밀려난다. 작업은 그 과정에서 우리가 무엇을 놓치고 있는지 되묻고자 한다.",
+                    descriptionEn: "We live in an era where what is seen matters above all else. What resides within matters little. For their own reasons, people construct an image they want for themselves and want others to see, rather than remaining who they are. I liken this phenomenon to animals puffing themselves up for various reasons—and further, to a kind of cosplay imitating others.\n\nComparing animals that puff themselves up to contemporary people in a visibility-driven age where the inner self is pushed aside, this work asks what we might be overlooking."
+                }
+            ],
+            "2025": [
+                {
+                    title: "해를 보내며",
+                    titleEn: "Seeing Off the Sun",
+                    size: "43' 02\"",
+                    sizeEn: "43' 02\"",
+                    medium: "FHD",
+                    mediumEn: "FHD",
+                    images: [],
+                    videoFile: "",
+                    videoUrl: "http://www.youtube.com/watch?v=Oh4dodH6u-4",
+                    audio: "",
+                    description: "영상은 1월 1일의 해와 12월 31일의 해가 다르지 않다는 생각에서 출발한다.\n떠오르는 것은 같은 해. 하지만 의미를 부여하고 규정한 것은 인간이다. 영상의 배경인 인왕산 또한 마찬가지다. 인간은 산을 멋대로 규정하고, 구분 짓고, 편의를 위해 길을 닦았다.\n\n영상 내내 산을 오르지만 실제로 밟고 있는 것은 대부분 인공적인 것들이다. 진짜 \"산\"을 오른 걸까.\n\n흘러가는 것들을 편하게 구분 짓기 위해 규정하는 인간. 이를 반항하고자 31일의 해를 보는 인간. 다르지 않아.\n\n(솔직한 마음으로는 25년이 좋았습니다. 26년이 하나도 기대되지 않을 만큼 말이죠. 그래서 25년의 마지막 해돋이를 보러 갔습니다. 26년의 첫 해돋이보다도 중요하다고 생각했거든요.)\n\n작업은 인류세를 다루는 듯하지만 사실 지독히 개인적인 일기장 작업이다. 신세를 많이 진 해의 연말에 벌써부터 새해를 맞이하는 인간들이 미웠다. 그래서 25년을 나만의 방법으로 보내주었다. 아침 인사인데 작별이다. 여기서 시작이었다. 내일도 같은 해가 뜰 것인데, 무엇이 그 해의 의미를 다르게 하는가? 아하 또 인간이다.",
+                    descriptionEn: "This video begins from the thought that the sun on January 1 and the sun on December 31 are no different. It is the same sun rising; it is humans who assign meaning and draw boundaries. The same holds for Mount Inwang, the setting of the video, which humans have categorized and paved for convenience.\n\nClimbing throughout the video yet walking mostly on artificial surfaces, one wonders if one has truly climbed a 'mountain.'\n\n(Honestly, I liked 2025—so much so that I had no anticipation for 2026. That is why I went to see the last sunrise of 2025, feeling it mattered more than the first sunrise of 2026.)\n\nThough it may read like a piece on the Anthropocene, it is really an intensely personal diary—a private farewell to a year I was grateful for, at a moment when everyone else was already welcoming the next."
+                },
+                {
+                    title: "2025자왕린어",
+                    titleEn: "2025 The Little Prince's Sheep",
+                    size: "30 × 22 × 13 cm",
+                    sizeEn: "30 × 22 × 13 cm",
+                    medium: "혼합매체",
+                    mediumEn: "Mixed media",
+                    images: [
+                        "littleprince_01.jpg",
+                        "littleprince_02.jpg",
+                        "littleprince_03.jpg"
+                    ],
+                    videoFile: "",
+                    videoUrl: "",
+                    audio: "",
+                    description: "작업은 생텍쥐페리의 소설 <어린 왕자> 속 한 장면에서 출발한다. 양을 그려달라는 어린 왕자의 요구에 주인공은 그저 상자 하나를 그려주며 말한다. \"네가 원하는 양은 이 안에 있어.\" 보이지 않는 속에 무엇이 담겨있던 상상만으로도 즐거워하던 어린 왕자가 현재에도 그 상자를 가지고 있다면 어떨까?\n나는 동시대를 살아가는 많은 사람들에게 중요한 가치가 본질보다는 외면에 있다고 보았다. 내부에 무엇이 담겨 있든 겉모습이 충분히 아름답다면 그것으로 족하다 느끼는 것이다. 어린 왕자 역시 이 시대에 살고 있다면 다르지 않았을 것이다. 과거 속의 양을 소중히 여기던 그는, 이제 상자의 외면을 치장하기에 바빠 정작 내면은 잊어버린 존재가 되었다.\n상자의 겉을 평소에 거슬리게 느껴지던 화려하기만 한 것들로 장식했다. 반짝이는 표면이 퍽 괜찮다. 왕자가 양을 잊은 지 오래되어서, 양이 죽었는지, 살았는지 다시 상자 속을 상상하기 전까진 알 수 없다.\n가질 수 없는 것에 대한 동경. 본질적인 단단함을 갖지 못한 채 동경하는 외면에만 한 발짝 다가가려는 태도이다. 보이지 않는 내면을 좇기보다, 확실히 보이는 표면을 믿는 것이 모순적이게도 속이 편하니까. 무엇이 더 중요한지는 개인의 가치관에 따라 다르다. 다만 나는 작업을 통해 모두가, 내가 단단한 내면을 만들어가길 바라며 진행했다.",
+                    descriptionEn: "This work starts from a scene in Antoine de Saint-Exupéry's The Little Prince, where the narrator draws a box and says, \"The sheep you want is inside.\" What if the prince still held that box today?\n\nIn a culture that often prioritizes surface appearance over essence, I decorated the outside with flashy elements that usually bother me. Having forgotten the sheep for so long, whether it is alive or dead remains unknown until one imagines inside the box again—a quiet wish to cultivate inner solidity."
+                }
+            ]
+        };
+
+        const IMAGES_PER_PAGE = 2;
+
+        const artistNameEl = document.getElementById('artist-name');
+        const btnKor = document.getElementById('btn-kor');
+        const btnEng = document.getElementById('btn-eng');
+
+        const archiveContainer = document.getElementById('archive-container');
+        const workModal = document.getElementById('work-modal');
+        const modalYearLabel = document.getElementById('modal-year-label');
+        const modalVideoBox = document.getElementById('modal-video-box');
+        const modalVideoIframe = document.getElementById('modal-video-iframe');
+        const modalVideoFile = document.getElementById('modal-video-file');
+        const modalImagePair = document.getElementById('modal-image-pair');
+        const galleryControls = document.getElementById('gallery-controls');
+        const prevImgBtn = document.getElementById('prev-img-btn');
+        const nextImgBtn = document.getElementById('next-img-btn');
+        const imgCounter = document.getElementById('img-counter');
+        const modalAudioBox = document.getElementById('modal-audio-box');
+        const modalAudio = document.getElementById('modal-audio');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSpecs = document.getElementById('modal-specs');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalClose = document.getElementById('modal-close');
+
+        const openExhibitionBtn = document.getElementById('open-exhibition-btn');
+        const exhibitionModal = document.getElementById('exhibition-modal');
+        const exhibitionListContainer = document.getElementById('exhibition-list-container');
+        const exhibitionClose = document.getElementById('exhibition-close');
+
+        const exhibitionDetailModal = document.getElementById('exhibition-detail-modal');
+        const exhibitionDetailYearLabel = document.getElementById('exhibition-detail-year-label');
+        const exhibitionBackToListBtn = document.getElementById('exhibition-back-to-list');
+        const exhibitionDetailClose = document.getElementById('exhibition-detail-close');
+        const exhibitionImagePair = document.getElementById('exhibition-image-pair');
+        const exhibitionGalleryControls = document.getElementById('exhibition-gallery-controls');
+        const exhPrevImgBtn = document.getElementById('exh-prev-img-btn');
+        const exhNextImgBtn = document.getElementById('exh-next-img-btn');
+        const exhImgCounter = document.getElementById('exh-img-counter');
+        const exhibitionDetailTitle = document.getElementById('exhibition-detail-title');
+        const exhibitionDetailSpecs = document.getElementById('exhibition-detail-specs');
+        const exhibitionDetailDesc = document.getElementById('exhibition-detail-desc');
+
+        const openAllBtn = document.getElementById('open-all-btn');
+        const allWorksModal = document.getElementById('all-works-modal');
+        const allModalTitle = document.getElementById('all-modal-title');
+        const allWorksContent = document.getElementById('all-works-content');
+        const allClose = document.getElementById('all-close');
+
+        const openInfoBtn = document.getElementById('open-info-btn');
+        const infoModal = document.getElementById('info-modal');
+        const infoModalTitle = document.getElementById('info-modal-title');
+        const infoModalDesc = document.getElementById('info-modal-desc');
+        const infoClose = document.getElementById('info-close');
+
+        let currentImages = [];
+        let currentPageIndex = 0;
+        let activeWorkContext = null;
+
+        let currentExhPages = [];
+        let currentExhPageIndex = 0;
+        let activeExhibitionContext = null;
+
+        const years = Object.keys(archiveData).sort((a, b) => Number(b) - Number(a));
+        const exhibitionYears = Object.keys(exhibitionData).sort((a, b) => Number(b) - Number(a));
+
+        function resolveAssetPath(filename) {
+            if (!filename) return '';
+            if (/^(https?:)?\/\//i.test(filename) || filename.startsWith('./') || filename.startsWith('../') || filename.startsWith('/')) {
+                return filename;
+            }
+            return ASSETS_DIR + filename;
+        }
+
+        function createFallbackImg(filename) {
+            const img = document.createElement('img');
+            img.src = resolveAssetPath(filename);
+            img.alt = filename;
+            img.onerror = function() {
+                this.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="500" height="360"><rect width="100%" height="100%" fill="%23f2f2f2"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23666" font-family="sans-serif" font-size="13">assets/${filename}</text></svg>`;
+            };
+            return img;
+        }
+
+        function getWorkTitle(work) {
+            return currentLang === 'en' && work.titleEn ? work.titleEn : work.title;
+        }
+
+        function getWorkSpecs(year, work) {
+            const size = currentLang === 'en' && work.sizeEn ? work.sizeEn : work.size;
+            const medium = currentLang === 'en' && work.mediumEn ? work.mediumEn : work.medium;
+            return [size, medium, year].filter(Boolean).join(' / ');
+        }
+
+        function getWorkDescription(work) {
+            return currentLang === 'en' && work.descriptionEn ? work.descriptionEn : work.description;
+        }
+
+        function getExhibitionTitle(exh) {
+            return currentLang === 'en' && exh.titleEn ? exh.titleEn : exh.title;
+        }
+
+        function getExhibitionSpecs(year, exh) {
+            const venue = currentLang === 'en' && exh.venueEn ? exh.venueEn : exh.venue;
+            return [venue, year].filter(Boolean).join(' / ');
+        }
+
+        function getExhibitionDescription(exh) {
+            return currentLang === 'en' && exh.descriptionEn ? exh.descriptionEn : exh.description;
+        }
+
+        function applyLanguageUI() {
+            document.documentElement.lang = currentLang === 'en' ? 'en' : 'ko';
+            btnKor.classList.toggle('active', currentLang === 'ko');
+            btnEng.classList.toggle('active', currentLang === 'en');
+
+            const t = uiText[currentLang];
+            artistNameEl.textContent = t.artistName;
+            openAllBtn.textContent = t.allBtn;
+            openExhibitionBtn.textContent = t.exhibitionBtn;
+            openInfoBtn.textContent = t.infoBtn;
+            allModalTitle.textContent = t.allTitle;
+            infoModalTitle.textContent = t.infoTitle;
+            infoModalDesc.textContent = t.infoBody;
+
+            renderArchive();
+
+            if (workModal.classList.contains('open') && activeWorkContext) {
+                const { year, work } = activeWorkContext;
+                modalTitle.textContent = getWorkTitle(work);
+                modalSpecs.textContent = getWorkSpecs(year, work);
+                modalDesc.textContent = getWorkDescription(work);
+            }
+            if (exhibitionModal.classList.contains('open')) {
+                renderExhibitionYearList();
+            }
+            if (exhibitionDetailModal.classList.contains('open') && activeExhibitionContext) {
+                const { year, exh } = activeExhibitionContext;
+                exhibitionDetailTitle.textContent = getExhibitionTitle(exh);
+                exhibitionDetailSpecs.textContent = getExhibitionSpecs(year, exh);
+                exhibitionDetailDesc.textContent = getExhibitionDescription(exh);
+            }
+            if (allWorksModal.classList.contains('open')) {
+                renderAllWorksModal();
+            }
+        }
+
+        function extractYouTubeId(url) {
+            if (!url) return "";
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            return match ? match[1] : "";
+        }
+
+        function renderArchive() {
+            archiveContainer.innerHTML = '';
+
+            years.forEach(year => {
+                const works = archiveData[year];
+                const section = document.createElement('section');
+                section.className = 'year-group';
+
+                const yearHeading = document.createElement('div');
+                yearHeading.className = 'year-title';
+                yearHeading.textContent = year;
+                section.appendChild(yearHeading);
+
+                const ul = document.createElement('ul');
+                ul.className = 'work-list';
+
+                if (!works || works.length === 0) {
+                    const emptyLi = document.createElement('li');
+                    emptyLi.className = 'empty-note';
+                    emptyLi.textContent = '—';
+                    ul.appendChild(emptyLi);
+                } else {
+                    works.forEach(work => {
+                        const li = document.createElement('li');
+
+                        const btn = document.createElement('button');
+                        btn.className = 'work-link';
+                        btn.textContent = getWorkTitle(work);
+                        btn.addEventListener('click', () => openWork(year, work));
+
+                        li.appendChild(btn);
+                        ul.appendChild(li);
+                    });
+                }
+
+                section.appendChild(ul);
+                archiveContainer.appendChild(section);
+            });
+        }
+
+        function renderGalleryPage() {
+            const totalPages = Math.ceil(currentImages.length / IMAGES_PER_PAGE);
+            const startIdx = currentPageIndex * IMAGES_PER_PAGE;
+            const pageImages = currentImages.slice(startIdx, startIdx + IMAGES_PER_PAGE);
+
+            modalImagePair.innerHTML = '';
+            modalImagePair.classList.toggle('single', pageImages.length === 1);
+
+            pageImages.forEach(filename => {
+                const slot = document.createElement('div');
+                slot.className = 'modal-image-slot';
+                slot.appendChild(createFallbackImg(filename));
+                modalImagePair.appendChild(slot);
+            });
+
+            imgCounter.textContent = `${currentPageIndex + 1} / ${totalPages}`;
+        }
+
+        function openWork(year, work) {
+            activeWorkContext = { year, work };
+            modalYearLabel.textContent = year;
+
+            const ytId = extractYouTubeId(work.videoUrl);
+            if (work.videoFile) {
+                modalVideoBox.style.display = 'block';
+                modalVideoIframe.style.display = 'none';
+                modalVideoIframe.src = '';
+                modalVideoFile.style.display = 'block';
+                modalVideoFile.src = resolveAssetPath(work.videoFile);
+            } else if (ytId) {
+                modalVideoBox.style.display = 'block';
+                modalVideoFile.style.display = 'none';
+                modalVideoFile.pause();
+                modalVideoFile.src = '';
+                modalVideoIframe.style.display = 'block';
+                modalVideoIframe.src = `https://www.youtube.com/embed/${ytId}`;
+            } else {
+                modalVideoBox.style.display = 'none';
+                modalVideoIframe.style.display = 'none';
+                modalVideoIframe.src = '';
+                modalVideoFile.style.display = 'none';
+                modalVideoFile.pause();
+                modalVideoFile.src = '';
+            }
+
+            const imgs = Array.isArray(work.images)
+                ? work.images.filter(Boolean)
+                : (work.image ? [work.image] : []);
+
+            if (imgs.length > 0) {
+                currentImages = imgs;
+                currentPageIndex = 0;
+                modalImagePair.style.display = 'grid';
+                renderGalleryPage();
+
+                const totalPages = Math.ceil(imgs.length / IMAGES_PER_PAGE);
+                galleryControls.style.display = totalPages > 1 ? 'flex' : 'none';
+            } else {
+                currentImages = [];
+                modalImagePair.style.display = 'none';
+                modalImagePair.innerHTML = '';
+                galleryControls.style.display = 'none';
+            }
+
+            if (work.audio) {
+                modalAudioBox.style.display = 'block';
+                modalAudio.src = resolveAssetPath(work.audio);
+            } else {
+                modalAudioBox.style.display = 'none';
+                modalAudio.pause();
+                modalAudio.src = '';
+            }
+
+            modalTitle.textContent = getWorkTitle(work);
+            modalSpecs.textContent = getWorkSpecs(year, work);
+            modalDesc.textContent = getWorkDescription(work);
+
+            workModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWork() {
+            modalVideoIframe.src = '';
+            modalVideoFile.pause();
+            modalVideoFile.src = '';
+            modalAudio.pause();
+            activeWorkContext = null;
+            workModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function renderExhibitionYearList() {
+            exhibitionListContainer.innerHTML = '';
+
+            if (!exhibitionYears.length) {
+                exhibitionListContainer.innerHTML = `<p class="empty-note">${uiText[currentLang].noExhibition}</p>`;
+                return;
+            }
+
+            exhibitionYears.forEach(year => {
+                const items = exhibitionData[year] || [];
+                const section = document.createElement('section');
+                section.className = 'year-group';
+
+                const yearHeading = document.createElement('div');
+                yearHeading.className = 'year-title';
+                yearHeading.textContent = year;
+                section.appendChild(yearHeading);
+
+                const ul = document.createElement('ul');
+                ul.className = 'work-list';
+
+                if (items.length === 0) {
+                    const emptyLi = document.createElement('li');
+                    emptyLi.className = 'empty-note';
+                    emptyLi.textContent = '—';
+                    ul.appendChild(emptyLi);
+                } else {
+                    items.forEach(exh => {
+                        const li = document.createElement('li');
+
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'work-link';
+                        btn.textContent = getExhibitionTitle(exh);
+                        btn.addEventListener('click', () => openExhibitionDetail(year, exh));
+
+                        li.appendChild(btn);
+                        ul.appendChild(li);
+                    });
+                }
+
+                section.appendChild(ul);
+                exhibitionListContainer.appendChild(section);
+            });
+        }
+
+        function renderExhibitionGalleryPage() {
+            if (!currentExhPages.length) {
+                exhibitionImagePair.style.display = 'none';
+                exhibitionImagePair.innerHTML = '';
+                exhibitionGalleryControls.style.display = 'none';
+                return;
+            }
+
+            const pageImages = currentExhPages[currentExhPageIndex] || [];
+            exhibitionImagePair.style.display = 'grid';
+            exhibitionImagePair.innerHTML = '';
+            exhibitionImagePair.classList.toggle('single', pageImages.length === 1);
+
+            pageImages.forEach(filename => {
+                const slot = document.createElement('div');
+                slot.className = 'modal-image-slot';
+                slot.appendChild(createFallbackImg(filename));
+                exhibitionImagePair.appendChild(slot);
+            });
+
+            exhibitionGalleryControls.style.display = currentExhPages.length > 1 ? 'flex' : 'none';
+            exhImgCounter.textContent = `${currentExhPageIndex + 1} / ${currentExhPages.length}`;
+        }
+
+        function openExhibitionDetail(year, exh) {
+            activeExhibitionContext = { year, exh };
+            exhibitionModal.classList.remove('open');
+
+            exhibitionDetailYearLabel.textContent = year;
+            exhibitionDetailTitle.textContent = getExhibitionTitle(exh);
+            exhibitionDetailSpecs.textContent = getExhibitionSpecs(year, exh);
+            exhibitionDetailDesc.textContent = getExhibitionDescription(exh);
+
+            if (Array.isArray(exh.pages) && exh.pages.length > 0) {
+                currentExhPages = exh.pages;
+            } else if (Array.isArray(exh.images) && exh.images.length > 0) {
+                currentExhPages = [];
+                for (let i = 0; i < exh.images.length; i += 2) {
+                    currentExhPages.push(exh.images.slice(i, i + 2));
+                }
+            } else {
+                currentExhPages = [];
+            }
+
+            currentExhPageIndex = 0;
+            renderExhibitionGalleryPage();
+
+            exhibitionDetailModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openExhibition() {
+            renderExhibitionYearList();
+            exhibitionModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeExhibition() {
+            exhibitionModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeExhibitionDetailToList() {
+            exhibitionDetailModal.classList.remove('open');
+            activeExhibitionContext = null;
+            renderExhibitionYearList();
+            exhibitionModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeExhibitionDetailAll() {
+            exhibitionDetailModal.classList.remove('open');
+            activeExhibitionContext = null;
+            document.body.style.overflow = '';
+        }
+
+        function renderAllWorksModal() {
+            allWorksContent.innerHTML = '';
+
+            years.forEach(year => {
+                const works = archiveData[year] || [];
+                const yearBlock = document.createElement('section');
+                yearBlock.className = 'all-works-block';
+
+                const yearTitle = document.createElement('div');
+                yearTitle.className = 'year-title';
+                yearTitle.textContent = year;
+                yearBlock.appendChild(yearTitle);
+
+                if (works.length === 0) {
+                    const emptyNote = document.createElement('div');
+                    emptyNote.className = 'empty-note';
+                    emptyNote.textContent = '—';
+                    yearBlock.appendChild(emptyNote);
+                } else {
+                    works.forEach(work => {
+                        const item = document.createElement('article');
+                        item.className = 'all-work-item';
+
+                        const titleBtn = document.createElement('button');
+                        titleBtn.type = 'button';
+                        titleBtn.className = 'work-link';
+                        titleBtn.style.fontSize = '1.05rem';
+                        titleBtn.style.fontWeight = '700';
+                        titleBtn.textContent = getWorkTitle(work);
+                        titleBtn.addEventListener('click', () => {
+                            closeAllWorks();
+                            openWork(year, work);
+                        });
+                        item.appendChild(titleBtn);
+
+                        const specs = document.createElement('div');
+                        specs.className = 'modal-specs';
+                        specs.style.marginTop = '4px';
+                        specs.style.marginBottom = '12px';
+                        specs.textContent = getWorkSpecs(year, work);
+                        item.appendChild(specs);
+
+                        const imgs = Array.isArray(work.images)
+                            ? work.images.filter(Boolean)
+                            : (work.image ? [work.image] : []);
+
+                        if (imgs.length > 0) {
+                            const grid = document.createElement('div');
+                            grid.className = 'modal-image-pair' + (imgs.length === 1 ? ' single' : '');
+                            grid.style.marginBottom = '14px';
+
+                            imgs.forEach(filename => {
+                                const slot = document.createElement('div');
+                                slot.className = 'modal-image-slot';
+                                slot.style.minHeight = '180px';
+
+                                const img = createFallbackImg(filename);
+                                img.style.maxHeight = '42vh';
+                                slot.appendChild(img);
+                                grid.appendChild(slot);
+                            });
+
+                            item.appendChild(grid);
+                        }
+
+                        const descText = getWorkDescription(work);
+                        if (descText) {
+                            const desc = document.createElement('div');
+                            desc.className = 'modal-desc';
+                            desc.style.fontSize = '0.9rem';
+                            desc.textContent = descText;
+                            item.appendChild(desc);
+                        }
+
+                        yearBlock.appendChild(item);
+                    });
+                }
+
+                allWorksContent.appendChild(yearBlock);
+            });
+        }
+
+        function openAllWorks() {
+            renderAllWorksModal();
+            allWorksModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllWorks() {
+            allWorksModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function openInfo() {
+            infoModalTitle.textContent = uiText[currentLang].infoTitle;
+            infoModalDesc.textContent = uiText[currentLang].infoBody;
+            infoModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInfo() {
+            infoModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        btnKor.addEventListener('click', () => {
+            if (currentLang !== 'ko') {
+                currentLang = 'ko';
+                applyLanguageUI();
+            }
+        });
+
+        btnEng.addEventListener('click', () => {
+            if (currentLang !== 'en') {
+                currentLang = 'en';
+                applyLanguageUI();
+            }
+        });
+
+        prevImgBtn.addEventListener('click', () => {
+            const totalPages = Math.ceil(currentImages.length / IMAGES_PER_PAGE);
+            if (totalPages > 1) {
+                currentPageIndex = (currentPageIndex - 1 + totalPages) % totalPages;
+                renderGalleryPage();
+            }
+        });
+
+        nextImgBtn.addEventListener('click', () => {
+            const totalPages = Math.ceil(currentImages.length / IMAGES_PER_PAGE);
+            if (totalPages > 1) {
+                currentPageIndex = (currentPageIndex + 1) % totalPages;
+                renderGalleryPage();
+            }
+        });
+
+        exhPrevImgBtn.addEventListener('click', () => {
+            if (currentExhPages.length > 1) {
+                currentExhPageIndex = (currentExhPageIndex - 1 + currentExhPages.length) % currentExhPages.length;
+                renderExhibitionGalleryPage();
+            }
+        });
+
+        exhNextImgBtn.addEventListener('click', () => {
+            if (currentExhPages.length > 1) {
+                currentExhPageIndex = (currentExhPageIndex + 1) % currentExhPages.length;
+                renderExhibitionGalleryPage();
+            }
+        });
+
+        modalClose.addEventListener('click', closeWork);
+        openExhibitionBtn.addEventListener('click', openExhibition);
+        exhibitionClose.addEventListener('click', closeExhibition);
+        exhibitionBackToListBtn.addEventListener('click', closeExhibitionDetailToList);
+        exhibitionDetailClose.addEventListener('click', closeExhibitionDetailAll);
+        openAllBtn.addEventListener('click', openAllWorks);
+        allClose.addEventListener('click', closeAllWorks);
+        openInfoBtn.addEventListener('click', openInfo);
+        infoClose.addEventListener('click', closeInfo);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (workModal.classList.contains('open')) closeWork();
+                else if (exhibitionDetailModal.classList.contains('open')) closeExhibitionDetailAll();
+                else if (exhibitionModal.classList.contains('open')) closeExhibition();
+                else if (allWorksModal.classList.contains('open')) closeAllWorks();
+                else if (infoModal.classList.contains('open')) closeInfo();
+            }
+        });
+
+        applyLanguageUI();
+    </script>
+</body>
+</html>
